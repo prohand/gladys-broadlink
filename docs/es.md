@@ -103,6 +103,20 @@ sensor. Una pulsación envía el código una vez.
 El widget puede enviar un código en cuanto se aprende o se importa: no hace
 falta actualizar antes el dispositivo en la pestaña **Descubrir**.
 
+### Iniciar una escena desde el widget
+
+En una escena, elija el disparador **Botón del widget Broadlink pulsado**: la
+escena se inicia cada vez que se envía un código desde el widget (p. ej.
+«TV on» pulsado → bajar las luces del salón).
+
+- **Mando (RM)** (opcional): solo este mando. Vacío: cualquier mando.
+- **Nombre del código** (opcional): solo este código, su nombre exacto.
+  Vacío: cualquier código.
+
+La escena puede usar el nombre del código, el nombre del mando y el número de
+envíos. El disparador solo se activa si el código se ha enviado de verdad, y
+nunca cuando es una escena la que envía un código (sin bucle).
+
 ## Ajustes
 
 - **Direcciones IP de los dispositivos**: solo cuando la búsqueda no encuentra

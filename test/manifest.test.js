@@ -11,6 +11,7 @@ import {
   ACTIONS,
   BroadlinkIntegration,
   SCENE_ACTIONS,
+  SCENE_TRIGGERS,
   WIDGET_HANDLERS,
 } from '../src/integration.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
@@ -46,6 +47,22 @@ test('every scene action has a registered handler', () => {
 test('scene actions require Gladys >= 5.1.0', () => {
   const [, major, minor] = manifest.gladys_version.match(/>=\s*(\d+)\.(\d+)\.\d+/).map(Number);
   assert.ok(major > 5 || (major === 5 && minor >= 1), manifest.gladys_version);
+});
+
+test('the scene triggers are the ones the code fires', () => {
+  assert.deepEqual(
+    manifest.scene_triggers.map((t) => t.key).sort(),
+    Object.values(SCENE_TRIGGERS).sort(),
+  );
+  for (const trigger of manifest.scene_triggers) {
+    // A required filter without default would orphan the scenes of an update.
+    for (const field of trigger.fields ?? []) {
+      assert.notEqual(field.required, true, `${trigger.key}.${field.key} must stay optional`);
+    }
+    for (const variable of trigger.variables ?? []) {
+      assert.ok(['string', 'number', 'boolean'].includes(variable.type), variable.key);
+    }
+  }
 });
 
 /** Minimum of the `gladys_version` range, as [major, minor, patch] numbers. */
@@ -178,6 +195,7 @@ test('dynamic selects declare a source and no static options', () => {
     ...manifest.config_schema,
     ...(manifest.actions ?? []).flatMap((a) => a.fields ?? []),
     ...(manifest.scene_actions ?? []).flatMap((a) => a.fields ?? []),
+    ...(manifest.scene_triggers ?? []).flatMap((t) => t.fields ?? []),
   ];
   for (const field of allFields.filter((f) => f.source !== undefined)) {
     assert.equal(field.source, 'devices', 'the only core-defined source in V1 is "devices"');

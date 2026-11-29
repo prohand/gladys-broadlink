@@ -105,6 +105,21 @@ et son humidité quand elle a le capteur. Un appui envoie le code une fois.
 Le widget peut envoyer un code dès qu'il est appris ou importé : inutile de
 mettre d'abord l'appareil à jour dans l'onglet **Découverte**.
 
+### Lancer une scène depuis le widget
+
+Dans une scène, choisissez le déclencheur **Bouton du widget Broadlink
+appuyé** : la scène démarre à chaque code envoyé depuis le widget (par ex.
+« TV on » appuyé → baisser les lumières du salon).
+
+- **Télécommande (RM)** (optionnel) : seulement cette télécommande. Vide :
+  n'importe laquelle.
+- **Nom du code** (optionnel) : seulement ce code, son nom exact. Vide :
+  n'importe quel code.
+
+La scène peut utiliser le nom du code, le nom de la télécommande et le nombre
+d'envois. Le déclencheur ne part que si le code a bien été envoyé, et jamais
+quand c'est une scène qui envoie un code (pas de boucle).
+
 ## Réglages
 
 - **Adresses IP des appareils** : seulement si le scan ne trouve pas un

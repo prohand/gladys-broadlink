@@ -33,7 +33,7 @@ builds). Never bump versions by hand.
 
 ```
 index.js                 SDK wiring only (handlers before connect())
-src/integration.js       BroadlinkIntegration: scan, commands, poll, manifest + scene actions, widget
+src/integration.js       BroadlinkIntegration: scan, commands, poll, manifest + scene actions/triggers, widget
 src/widgets.js           the "Broadlink remote" dashboard widget (pure content)
 src/discovery.js         discovery: core-side broadcast (manifest network_discovery) + manual IPs
 src/registry.js          known devices (from scans and from Gladys devices) + one client each
@@ -84,11 +84,16 @@ src/devices/             one blueprint per Gladys device kind: remote, plug, str
 - **The `remote` widget is built from memory** (`src/widgets.js`, registry + code store): opening a
   dashboard never talks to the RM. Its buttons are widget actions through `sendCode`, never
   `device_feature` buttons (a new code is not a feature until the user updates the device).
+- **Scene trigger `widget_button_pressed`** (`SCENE_TRIGGERS`) is fired by `remoteWidgetAction`
+  only, AFTER the code is sent, never by `sendCode` itself (a scene action sending a code must
+  not re-trigger scenes: no loop). A failing `publishSceneEvent` is logged, never thrown. Its
+  key, field keys (`remote`, `code`) and variable keys (`code`, `remote_name`, `repeat`) are
+  stored in users' scenes: never rename them, and keep every filter optional.
 
 ### Manifest
 
 `test/manifest.test.js` keeps `gladys-assistant-integration.json` in sync with `DEFAULT_CONFIG`,
-the bounds, `ACTIONS`, `SCENE_ACTIONS` and `WIDGET_HANDLERS`, and pins the store rules of the
+the bounds, `ACTIONS`, `SCENE_ACTIONS`, `SCENE_TRIGGERS` and `WIDGET_HANDLERS`, and pins the store rules of the
 5.3 fields (`keywords`, `categories` vocabulary, `gladys_version >= 5.3.0`).
 
 ## Testing

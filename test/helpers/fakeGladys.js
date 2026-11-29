@@ -12,6 +12,7 @@ export function createFakeGladys({ scanReplies = [], scanError = null } = {}) {
   const scans = [];
   const transports = [];
   const widgetRefreshes = [];
+  const sceneEvents = [];
 
   return {
     published,
@@ -19,6 +20,7 @@ export function createFakeGladys({ scanReplies = [], scanError = null } = {}) {
     scans,
     transports,
     widgetRefreshes,
+    sceneEvents,
 
     externalIds(type, platformId) {
       const device = `ext:broadlink:${type}:${platformId}`;
@@ -50,6 +52,11 @@ export function createFakeGladys({ scanReplies = [], scanError = null } = {}) {
 
     async publishTransports(entries) {
       transports.push(...entries);
+    },
+
+    async publishSceneEvent(key, data = {}) {
+      sceneEvents.push({ key, data });
+      return { success: true };
     },
 
     requestWidgetRefresh(key) {
