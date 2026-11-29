@@ -6,6 +6,8 @@ All notable changes to this integration are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-11-29
+
 - New scene trigger **Broadlink widget button pressed**: a scene starts when a
   code is sent from the "Broadlink remote" widget, filtered by remote and code
   name, with the code name, the remote name and the number of sends as
@@ -130,7 +132,8 @@ First public release.
 
 - Add Broadlink external integration for Gladys Assistant
 
-[Unreleased]: https://github.com/prohand/gladys-broadlink/compare/v1.5.3...HEAD
+[Unreleased]: https://github.com/prohand/gladys-broadlink/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/prohand/gladys-broadlink/compare/v1.5.3...v1.6.0
 [1.5.3]: https://github.com/prohand/gladys-broadlink/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/prohand/gladys-broadlink/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/prohand/gladys-broadlink/compare/v1.5.0...v1.5.1
