@@ -99,6 +99,19 @@ has the sensor. A tap sends the code once.
 The widget works with a code as soon as it is learned or imported: no need to
 update the device in the **Discover** tab first.
 
+### Start a scene from the widget
+
+In a scene, pick the trigger **Broadlink widget button pressed**: the scene
+starts each time a code is sent from the widget (e.g. "TV on" pressed → dim
+the living room lights).
+
+- **Remote (RM)** (optional): only this remote. Empty: any remote.
+- **Code name** (optional): only this code, its exact name. Empty: any code.
+
+The scene can use the name of the code, the name of the remote and the number
+of times the code was sent. The trigger only fires when the code was really
+sent, and never when a scene sends a code (no loop).
+
 ## Settings
 
 - **Device IP addresses**: only when the scan does not find a device.

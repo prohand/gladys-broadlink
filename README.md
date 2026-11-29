@@ -29,6 +29,9 @@ dépendance en plus du SDK).
   - widget de tableau de bord « Télécommande Broadlink » : les codes d'une
     télécommande en boutons (3 au choix + « Autres codes »), avec sa
     température et son humidité.
+  - déclencheur de scène « Bouton du widget Broadlink appuyé » (filtres :
+    télécommande, nom du code ; variables : code, télécommande, nombre
+    d'envois).
 - **Badge « local »** (manifest `transports: ["local"]`) : chaque appareil
   est affiché « local » ou « injoignable » selon qu'il répond.
 - **Prises SP** (SP1, SP2, SP mini, SP3, SP3S, SP4…) : marche/arrêt avec

@@ -105,6 +105,20 @@ Luftfeuchtigkeit, wenn sie den Sensor hat. Ein Tippen sendet den Code einmal.
 Das Widget kann einen Code senden, sobald er angelernt oder importiert ist: Du
 musst das Gerät dafür nicht erst im Tab **Entdecken** aktualisieren.
 
+### Eine Szene über das Widget starten
+
+Wähle in einer Szene den Auslöser **Broadlink-Widget-Taste gedrückt**: Die
+Szene startet bei jedem Code, der über das Widget gesendet wird (z. B. „TV an“
+gedrückt → Licht im Wohnzimmer dimmen).
+
+- **Fernbedienung (RM)** (optional): nur diese Fernbedienung. Leer: jede.
+- **Name des Codes** (optional): nur dieser Code, sein genauer Name. Leer:
+  jeder Code.
+
+Die Szene kann den Namen des Codes, den Namen der Fernbedienung und die Anzahl
+der Sendungen verwenden. Der Auslöser feuert nur, wenn der Code wirklich
+gesendet wurde, und nie, wenn eine Szene einen Code sendet (keine Schleife).
+
 ## Einstellungen
 
 - **IP-Adressen der Geräte**: nur wenn der Scan ein Gerät nicht findet.

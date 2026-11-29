@@ -33,6 +33,12 @@ export const SCENE_ACTIONS = {
   send_code: 'sendCode',
 };
 
+// Manifest `scene_triggers` keys, fired with publishSceneEvent. Stored in the
+// users' scenes: never rename one (a renamed key is a removed trigger).
+export const SCENE_TRIGGERS = {
+  WIDGET_BUTTON_PRESSED: 'widget_button_pressed',
+};
+
 // Manifest `widgets` key -> [content method, action method] (Gladys >= 5.1).
 export const WIDGET_HANDLERS = {
   [WIDGETS.REMOTE]: ['remoteWidget', 'remoteWidgetAction'],
@@ -394,7 +400,32 @@ export class BroadlinkIntegration {
     if (!known) throw new Error(`Unknown widget action "${actionKey}"`);
     const name = values?.code ?? params.code;
     if (!name) throw new Error('No code chosen');
-    return this.sendCode({ device: settings.remote, name, repeat: values?.repeat ?? 1 });
+    const repeat = values?.repeat ?? 1;
+    const message = await this.sendCode({ device: settings.remote, name, repeat });
+    // Only once the code is out: a scene bound to "TV on pressed" (dim the
+    // lights...) follows what the remote really did. Never from a scene action
+    // (sendCode alone), so a scene can never loop through this trigger.
+    const { info } = this.resolveRemote(settings.remote);
+    await this.fireSceneEvent(SCENE_TRIGGERS.WIDGET_BUTTON_PRESSED, {
+      remote: this.gladys.externalIds(info.kind, info.mac).device,
+      code: this.codes.get(info.mac, name)?.name ?? name,
+      remote_name: deviceName(info),
+      repeat: Math.min(10, Math.max(1, Math.trunc(Number(repeat) || 1))),
+    });
+    return message;
+  }
+
+  /**
+   * Fire a manifest scene trigger. Never throws: the code was sent, so a core
+   * without scene triggers (or a 429) must not turn the toast into an error.
+   */
+  async fireSceneEvent(key, data) {
+    if (typeof this.gladys.publishSceneEvent !== 'function') return;
+    try {
+      await this.gladys.publishSceneEvent(key, data);
+    } catch (err) {
+      logger.warn(`publishSceneEvent(${key}) failed: ${err.message}`);
+    }
   }
 
   /** Ask the core to re-pull the widget (the list of codes changed). Never throws. */

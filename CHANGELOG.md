@@ -6,6 +6,11 @@ All notable changes to this integration are documented here. The format follows
 
 ## [Unreleased]
 
+- New scene trigger **Broadlink widget button pressed**: a scene starts when a
+  code is sent from the "Broadlink remote" widget, filtered by remote and code
+  name, with the code name, the remote name and the number of sends as
+  variables.
+
 ## [1.5.3] - 2026-11-16
 
 - Maintenance release, no functional change.

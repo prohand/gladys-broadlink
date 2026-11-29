@@ -398,6 +398,86 @@
       ]
     }
   ],
+  "scene_triggers": [
+    {
+      "key": "widget_button_pressed",
+      "label": {
+        "en": "Broadlink widget button pressed",
+        "fr": "Bouton du widget Broadlink appuyé",
+        "de": "Broadlink-Widget-Taste gedrückt",
+        "es": "Botón del widget Broadlink pulsado"
+      },
+      "description": {
+        "en": "A code was sent from the \"Broadlink remote\" dashboard widget.",
+        "fr": "Un code a été envoyé depuis le widget « Télécommande Broadlink » du tableau de bord.",
+        "de": "Ein Code wurde über das Dashboard-Widget „Broadlink-Fernbedienung“ gesendet.",
+        "es": "Se ha enviado un código desde el widget «Mando Broadlink» del panel."
+      },
+      "fields": [
+        {
+          "key": "remote",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Remote (RM)",
+            "fr": "Télécommande (RM)",
+            "de": "Fernbedienung (RM)",
+            "es": "Mando (RM)"
+          },
+          "required": false
+        },
+        {
+          "key": "code",
+          "type": "string",
+          "label": {
+            "en": "Code name",
+            "fr": "Nom du code",
+            "de": "Name des Codes",
+            "es": "Nombre del código"
+          },
+          "description": {
+            "en": "Exact name of the code. Empty: any code.",
+            "fr": "Nom exact du code. Vide : n'importe quel code.",
+            "de": "Genauer Name des Codes. Leer: jeder Code.",
+            "es": "Nombre exacto del código. Vacío: cualquier código."
+          },
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "code",
+          "type": "string",
+          "label": {
+            "en": "Code name",
+            "fr": "Nom du code",
+            "de": "Name des Codes",
+            "es": "Nombre del código"
+          }
+        },
+        {
+          "key": "remote_name",
+          "type": "string",
+          "label": {
+            "en": "Remote name",
+            "fr": "Nom de la télécommande",
+            "de": "Name der Fernbedienung",
+            "es": "Nombre del mando"
+          }
+        },
+        {
+          "key": "repeat",
+          "type": "number",
+          "label": {
+            "en": "Times sent",
+            "fr": "Nombre d'envois",
+            "de": "Anzahl der Sendungen",
+            "es": "Número de envíos"
+          }
+        }
+      ]
+    }
+  ],
   "widgets": [
     {
       "key": "remote",

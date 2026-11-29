@@ -5,15 +5,19 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp } from 'node:fs/promises';
+import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { validateWidgetContent } from '@gladysassistant/integration-sdk';
 import { CodeStore } from '../src/codes.js';
-import { BroadlinkIntegration } from '../src/integration.js';
+import { BroadlinkIntegration, SCENE_TRIGGERS } from '../src/integration.js';
 import { DeviceRegistry } from '../src/registry.js';
 import { buildRemoteWidget, pickButtonCodes, WIDGET_ACTIONS } from '../src/widgets.js';
 import { createFakeGladys } from './helpers/fakeGladys.js';
+
+const manifest = JSON.parse(
+  await readFile(new URL('../gladys-assistant-integration.json', import.meta.url), 'utf8'),
+);
 
 const RM_MAC = '34ea34000001';
 const CODE = Buffer.from('2600100001020304050607080910111213140d05', 'hex');
@@ -24,7 +28,8 @@ async function setup({ capabilities = ['temperature', 'humidity'], codes = [] } 
   const registry = new DeviceRegistry({
     createClient: () => ({
       // sendCode goes through the client: record what reaches it.
-      async command(...args) {
+      timeout: 1000,
+      async send(...args) {
         sent.push(args);
         return Buffer.alloc(16);
       },
@@ -148,4 +153,63 @@ test('learning, importing or deleting a code nudges the widget', async () => {
   await integration.deleteCode({ device: remote, name: 'TV on' });
   await new Promise((resolve) => setImmediate(resolve));
   assert.deepEqual(gladys.widgetRefreshes, ['remote', 'remote']);
+});
+
+test('a widget tap fires the "widget button pressed" scene trigger', async () => {
+  const { gladys, integration, remote, sent } = await setup({ codes: ['TV on', 'Mute'] });
+  await integration.remoteWidgetAction(
+    `${WIDGET_ACTIONS.CODE_PREFIX}1`,
+    { code: 'tv on' },
+    { settings: { remote } },
+  );
+  await integration.remoteWidgetAction(
+    WIDGET_ACTIONS.MORE,
+    {},
+    { settings: { remote }, values: { code: 'Mute', repeat: 2 } },
+  );
+  assert.equal(sent.length, 3);
+  assert.deepEqual(gladys.sceneEvents, [
+    {
+      key: SCENE_TRIGGERS.WIDGET_BUTTON_PRESSED,
+      data: { remote, code: 'TV on', remote_name: 'Salon', repeat: 1 },
+    },
+    {
+      key: SCENE_TRIGGERS.WIDGET_BUTTON_PRESSED,
+      data: { remote, code: 'Mute', remote_name: 'Salon', repeat: 2 },
+    },
+  ]);
+  // Every key sent is a declared filter or variable: the core drops the others.
+  const trigger = manifest.scene_triggers.find(
+    (t) => t.key === SCENE_TRIGGERS.WIDGET_BUTTON_PRESSED,
+  );
+  const declared = new Set([...trigger.fields, ...trigger.variables].map((f) => f.key));
+  for (const key of Object.keys(gladys.sceneEvents[0].data)) {
+    assert.ok(declared.has(key), `"${key}" is not declared in the manifest`);
+  }
+});
+
+test('no scene trigger when the code is not sent, nor from a scene action', async () => {
+  const { gladys, integration, remote } = await setup({ codes: ['TV on'] });
+  await assert.rejects(() =>
+    integration.remoteWidgetAction(
+      `${WIDGET_ACTIONS.CODE_PREFIX}1`,
+      { code: 'Unknown' },
+      { settings: { remote } },
+    ),
+  );
+  await integration.sendCode({ device: remote, name: 'TV on' });
+  assert.deepEqual(gladys.sceneEvents, []);
+});
+
+test('a failing scene event leaves the tap successful', async () => {
+  const { gladys, integration, remote } = await setup({ codes: ['TV on'] });
+  gladys.publishSceneEvent = async () => {
+    throw new Error('429 Too Many Requests');
+  };
+  const message = await integration.remoteWidgetAction(
+    `${WIDGET_ACTIONS.CODE_PREFIX}1`,
+    { code: 'TV on' },
+    { settings: { remote } },
+  );
+  assert.match(message.en, /sent/);
 });
