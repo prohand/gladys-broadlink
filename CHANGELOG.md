@@ -6,6 +6,10 @@ All notable changes to this integration are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-22
+
+- Maintenance release, no functional change.
+
 ## [1.6.0] - 2026-11-29
 
 - New scene trigger **Broadlink widget button pressed**: a scene starts when a
@@ -132,7 +136,8 @@ First public release.
 
 - Add Broadlink external integration for Gladys Assistant
 
-[Unreleased]: https://github.com/prohand/gladys-broadlink/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/prohand/gladys-broadlink/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/prohand/gladys-broadlink/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/prohand/gladys-broadlink/compare/v1.5.3...v1.6.0
 [1.5.3]: https://github.com/prohand/gladys-broadlink/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/prohand/gladys-broadlink/compare/v1.5.1...v1.5.2
